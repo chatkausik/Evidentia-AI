@@ -216,3 +216,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Evidentia -------------------------------------------------------------
+# Local blob store + SQLite database (the deferred-Phase-5 stand-in for S3/Postgres)
+data/*
+!data/.gitkeep
+
+# Downloaded BEIR archives — re-fetchable with `evidentia dataset import`.
+# The generated gold sets under datasets/gold/ ARE committed: they are small and
+# define what every measurement is scored against.
+datasets/beir/
+
+# Next.js Research Studio
+apps/web/.next/
+apps/web/node_modules/
+apps/web/out/
