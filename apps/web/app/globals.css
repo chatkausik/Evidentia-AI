@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/*
+ * A retrieval debugger is a dense instrument panel, not a marketing page: the design
+ * leans on a mono/sans pairing, tabular numerals for score columns, and colour used
+ * only to carry meaning (which retriever leg found a chunk, pass/fail on a gate).
+ */
+@theme {
+  --color-ink-950: #08090c;
+  --color-ink-900: #0d0f14;
+  --color-ink-850: #12151c;
+  --color-ink-800: #171b24;
+  --color-ink-700: #232936;
+  --color-ink-600: #333b4d;
+  --color-ink-400: #6b7691;
+  --color-ink-300: #98a3bd;
+  --color-ink-100: #dfe4f0;
+
+  --color-signal: #6ee7b7;
+  --color-signal-dim: #1d4b3c;
+  --color-lexical: #fbbf24;
+  --color-dense: #60a5fa;
+  --color-alert: #fb7185;
+
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-ink-950);
+  color: var(--color-ink-100);
+  font-feature-settings: "cv02", "cv03", "cv04";
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink-900);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink-700);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-600);
+}
