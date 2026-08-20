@@ -1,0 +1,107 @@
+{
+  "name": "seed",
+  "description": "Seed gold set over datasets/corpus (5 documents, 14 questions). This is a HARNESS SEED, not a release dataset: §20 calls for 100 questions in development and 300-500 for a portfolio release, and the Recall@10 > 0.85 gate is only meaningful against a corpus of realistic size. Relevance is labelled with gold_snippets so labels survive re-chunking.",
+  "questions": [
+    {
+      "id": "seed_001",
+      "question": "What Recall@10 did agentic retrieval reach on HotpotQA?",
+      "gold_snippets": ["Agentic retrieval reached Recall@10 of 0.94 on HotpotQA"],
+      "gold_documents": ["agentic_rag.md"],
+      "required_claims": ["Agentic retrieval reached Recall@10 of 0.94 on HotpotQA"],
+      "tags": ["benchmark", "single_hop"]
+    },
+    {
+      "id": "seed_002",
+      "question": "How many sub-questions does the planner emit per question?",
+      "gold_snippets": ["planner emits between three and eight sub-questions"],
+      "gold_documents": ["agentic_rag.md"],
+      "tags": ["methodology"]
+    },
+    {
+      "id": "seed_003",
+      "question": "What value of k is used for reciprocal rank fusion and why is it stable?",
+      "gold_snippets": ["We use k equal to 60", "stable for k between 20 and 100"],
+      "gold_documents": ["fusion.md"],
+      "tags": ["methodology", "multi_hop"]
+    },
+    {
+      "id": "seed_004",
+      "question": "Why does reciprocal rank fusion avoid score normalization?",
+      "gold_snippets": ["fusion consumes ranks rather than scores, it requires no score normalization"],
+      "gold_documents": ["fusion.md"],
+      "tags": ["methodology"]
+    },
+    {
+      "id": "seed_005",
+      "question": "Does reranking improve Recall@10?",
+      "gold_snippets": ["Recall@10 was unchanged, as expected: reranking reorders a"],
+      "gold_documents": ["reranking.md"],
+      "required_claims": ["Reranking does not change Recall@10"],
+      "tags": ["evidence"]
+    },
+    {
+      "id": "seed_006",
+      "question": "How much did reranking lift NDCG@10?",
+      "gold_snippets": ["Reranking lifted NDCG@10 from 0.80 to 0.91"],
+      "gold_documents": ["reranking.md"],
+      "tags": ["benchmark"]
+    },
+    {
+      "id": "seed_007",
+      "question": "Where does dense retrieval perform worst?",
+      "gold_snippets": ["degraded sharply on\nquestions containing rare technical terminology"],
+      "gold_documents": ["dense_retrieval.md"],
+      "tags": ["evidence"]
+    },
+    {
+      "id": "seed_008",
+      "question": "What is the argument for combining dense and lexical retrieval?",
+      "gold_snippets": ["Dense and lexical retrieval fail in complementary ways"],
+      "gold_documents": ["dense_retrieval.md"],
+      "tags": ["definition"]
+    },
+    {
+      "id": "seed_009",
+      "question": "What latency penalty does agentic retrieval incur?",
+      "gold_snippets": ["increased median latency from 1.5 seconds to 5.4 seconds"],
+      "gold_documents": ["agentic_rag.md"],
+      "tags": ["limitations"]
+    },
+    {
+      "id": "seed_010",
+      "question": "How often did corrective retrieval recover missed gold evidence?",
+      "gold_snippets": ["recovered gold evidence in 41 percent of the cases"],
+      "gold_documents": ["agentic_rag.md"],
+      "tags": ["benchmark"]
+    },
+    {
+      "id": "seed_011",
+      "question": "Why is first-stage recall the binding constraint on a retrieval pipeline?",
+      "gold_snippets": ["reranking cannot recover missing evidence, first-stage recall is the binding"],
+      "gold_documents": ["reranking.md"],
+      "tags": ["evidence", "multi_hop"]
+    },
+    {
+      "id": "seed_012",
+      "question": "Why is end-to-end answer accuracy a poor diagnostic on its own?",
+      "gold_snippets": ["Answer accuracy alone proved a poor diagnostic"],
+      "gold_documents": ["evaluation_practice.md"],
+      "tags": ["evidence"]
+    },
+    {
+      "id": "seed_013",
+      "question": "What known biases do LLM judges exhibit?",
+      "gold_snippets": ["LLM judges exhibit position bias and self-preference"],
+      "gold_documents": ["evaluation_practice.md"],
+      "tags": ["limitations"]
+    },
+    {
+      "id": "seed_014",
+      "question": "Does agentic retrieval help on single-hop questions?",
+      "gold_snippets": ["single-hop questions the agentic system offered no measurable accuracy"],
+      "gold_documents": ["agentic_rag.md"],
+      "required_claims": ["Agentic retrieval offers no measurable benefit on single-hop questions"],
+      "tags": ["evidence"]
+    }
+  ]
+}
